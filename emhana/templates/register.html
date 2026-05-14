@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow">
+            
+            <div class="card-header bg-success text-white text-center">
+                <h4>
+                    <i class="fa-solid fa-user-plus me-2"></i>
+                    Регистрация
+                </h4>
+            </div>
+
+            <div class="card-body">
+
+                {% if error %}
+                    <div class="alert alert-danger">
+                        {{ error }}
+                    </div>
+                {% endif %}
+
+                {% if success %}
+                    <div class="alert alert-success">
+                        {{ success }}
+                    </div>
+                {% endif %}
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Имя пользователя</label>
+                        <input 
+                            type="text"
+                            name="username"
+                            class="form-control"
+                            placeholder="Введите логин"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input 
+                            type="email"
+                            name="email"
+                            class="form-control"
+                            placeholder="Введите email"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Пароль</label>
+                        <input 
+                            type="password"
+                            name="password1"
+                            class="form-control"
+                            placeholder="Введите пароль"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Подтверждение пароля</label>
+                        <input 
+                            type="password"
+                            name="password2"
+                            class="form-control"
+                            placeholder="Повторите пароль"
+                            required
+                        >
+                    </div>
+
+                    <div class="d-grid mb-3">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fa-solid fa-user-check me-2"></i>
+                            Зарегистрироваться
+                        </button>
+                    </div>
+
+                    <div class="text-center">
+                        Уже есть аккаунт?
+                        <a href="{% url 'emhana:login' %}">
+                            Войти
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
